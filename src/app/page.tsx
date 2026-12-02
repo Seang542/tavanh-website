@@ -11,7 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { cn } from "@/lib/utils";
+import { asset, cn } from "@/lib/utils";
 
 const initials = profile.name.en
   .split(" ")
@@ -54,7 +54,7 @@ export default function Home() {
           <>
             {/* Blurred copy fills the sides on wide screens */}
             <Image
-              src={profile.cover}
+              src={asset(profile.cover)}
               alt=""
               fill
               sizes="100vw"
@@ -63,7 +63,7 @@ export default function Home() {
             {/* The whole photo, at its real shape (1600 x 1078) */}
             <div className="relative mx-auto aspect-[1600/1078] w-full max-w-3xl overflow-hidden sm:rounded-b-2xl sm:shadow-lg">
               <Image
-                src={profile.cover}
+                src={asset(profile.cover)}
                 alt=""
                 fill
                 priority
@@ -96,7 +96,7 @@ export default function Home() {
               {profile.photo && (
                 // Zoom in on her: she stands small in the lower middle of the photo.
                 <AvatarImage
-                  src={profile.photo}
+                  src={asset(profile.photo)}
                   alt={profile.name.en}
                   className="origin-[54%_72%] scale-[2.2]"
                 />

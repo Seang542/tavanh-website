@@ -6,7 +6,7 @@ import { ChevronLeft, ChevronRight, Expand, Heart, X } from "lucide-react";
 
 import { burstHearts } from "@/components/effects";
 import { T, type Text } from "@/components/language";
-import { cn } from "@/lib/utils";
+import { asset, cn } from "@/lib/utils";
 
 export type Photo = {
   src: string;
@@ -67,7 +67,7 @@ export function Gallery({ photos }: { photos: Photo[] }) {
             className="group relative aspect-[3/4] cursor-zoom-in overflow-hidden rounded-2xl bg-rose-50 shadow-md ring-1 ring-rose-100 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-rose-200/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400"
           >
             <Image
-              src={p.src}
+              src={asset(p.src)}
               alt={p.caption?.en ?? `Photo ${i + 1}`}
               fill
               sizes="(max-width: 640px) 50vw, 220px"
@@ -123,7 +123,7 @@ export function Gallery({ photos }: { photos: Photo[] }) {
             onClick={(e) => e.stopPropagation()}
           >
             <Image
-              src={current.src}
+              src={asset(current.src)}
               alt={current.caption?.en ?? `Photo ${open + 1}`}
               width={current.w}
               height={current.h}

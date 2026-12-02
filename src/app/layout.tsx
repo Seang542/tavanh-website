@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display, Noto_Sans_Lao } from "next/font/google";
 import { profile } from "@/data/profile";
+import { asset } from "@/lib/utils";
 import { LanguageProvider, LanguageSwitch } from "@/components/language";
 import "./globals.css";
 
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${profile.name.en} · ${profile.name.lo}`,
     description: `${profile.tagline.lo} · ${profile.tagline.en}`,
-    images: profile.photo ? [profile.photo] : [],
+    images: profile.photo ? [asset(profile.photo)] : [],
   },
 };
 
