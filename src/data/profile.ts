@@ -8,6 +8,7 @@
 // ============================================================
 
 import type { Text } from "@/components/language";
+import type { Photo } from "@/components/gallery";
 
 export type IconName =
   | "facebook"
@@ -27,37 +28,44 @@ export type SocialLink = {
 
 export const profile = {
   name: {
-    lo: "ຕະວັນ ພົມມະແສງ", // ⚠️ please check the Lao spelling of her name
-    en: "Tavanh Phommasaeng",
+    lo: "ຕາວັນ ພົມມະແສງ", // ⚠️ please check the Lao spelling of her surname
+    en: "Tavanh Phommaseng",
   },
   tagline: {
-    lo: "ໃຊ້ຊີວິດແບບງ່າຍໆ ຍິ້ມໃຫ້ຫຼາຍໆ ✨",
-    en: "Living simply, smiling often ✨",
+    lo: "ນັກສ້າງເນື້ອຫາ ✨ ໃຊ້ຊີວິດແບບງ່າຍໆ ຍິ້ມໃຫ້ຫຼາຍໆ",
+    en: "Digital creator ✨ Living simply, smiling often",
   },
-  location: { lo: "ປະເທດລາວ", en: "Laos" },
+  location: { lo: "ນະຄອນຫຼວງວຽງຈັນ, ລາວ", en: "Vientiane, Laos" },
 
   // Profile photo, e.g. "/profile.jpg". Leave "" to show her initials.
-  photo: "",
+  photo: "/Image/profile.jpg",
   // Cover photo, e.g. "/cover.jpg". Leave "" for a soft gradient.
-  cover: "",
+  cover: "/Image/background.jpg",
 
   about: [
     {
-      lo: "ສະບາຍດີ! 🙏 ຂ້ອຍຊື່ຕະວັນ. ຍິນດີຕ້ອນຮັບສູ່ເວັບໄຊສ່ວນຕົວຂອງຂ້ອຍ.",
-      en: "Sabaidee! 🙏 I'm Tavanh. Welcome to my personal website.",
+      lo: "ສະບາຍດີ! 🙏 ຂ້ອຍຊື່ ຕາວັນ — ຍິນດີຕ້ອນຮັບສູ່ພື້ນທີ່ນ້ອຍໆຂອງຂ້ອຍເດີ້ 💕",
+      en: "Sabaidee! 🙏 I'm Tavanh — welcome to my little corner of the internet 💕",
     },
     {
-      lo: "ຢູ່ນີ້ເຈົ້າຈະໄດ້ເຫັນຊ່ວງເວລາດີໆ ແລະ ຊ່ອງທາງຕິດຕໍ່ຂ້ອຍ. ຕິດຕາມ Facebook ຂອງຂ້ອຍເພື່ອເບິ່ງຮູບ ແລະ ຂ່າວສານລ່າສຸດ, ແລະ ສົ່ງຂໍ້ຄວາມຫາຂ້ອຍໄດ້ຕະຫຼອດເວລາເດີ້.",
-      en: "Here you can find my favourite moments and the best ways to reach me. Follow me on Facebook for my latest photos and updates, and feel free to send me a message anytime.",
+      lo: "ຂ້ອຍເປັນຄົນວຽງຈັນ ເປັນຄົນງ່າຍໆ ອາລົມດີ ມັກຖ່າຍຮູບ ແລະ ມັກແບ່ງປັນເລື່ອງລາວດີໆໃນແຕ່ລະມື້ 📸",
+      en: "I'm from Vientiane — easygoing, cheerful, and I love taking photos and sharing the good moments of every day 📸",
+    },
+    {
+      lo: "ຂອບໃຈທີ່ແວະມາຢ້ຽມຢາມເດີ້ 💕 ຢາກລົມກັນ ທັກມາທາງ Facebook ຫຼື Instagram ໄດ້ເລີຍ 😊",
+      en: "Thanks for stopping by 💕 Want to chat? Just message me on Facebook or Instagram 😊",
     },
   ] as Text[],
 
   // Small tags shown under the bio, e.g. hobbies or interests.
+  // (Flag emoji like 🇱🇦 show as letters on Windows, so they are avoided here.)
   tags: [
-    { lo: "ລາວ 🇱🇦", en: "Laos 🇱🇦" },
-    { lo: "ຖ່າຍຮູບ", en: "Photos" },
-    { lo: "ທ່ອງທ່ຽວ", en: "Travel" },
-    { lo: "ອາລົມດີ", en: "Good vibes" },
+    { lo: "📍 ວຽງຈັນ", en: "📍 Vientiane" },
+    { lo: "✨ ນັກສ້າງເນື້ອຫາ", en: "✨ Digital creator" },
+    { lo: "📚 ພາສາຕ່າງປະເທດ", en: "📚 Foreign languages" },
+    { lo: "📸 ຖ່າຍຮູບ", en: "📸 Photos" },
+    { lo: "👨‍👩‍👧 ຄອບຄົວ ແລະ ໝູ່ເພື່ອນ", en: "👨‍👩‍👧 Family & friends" },
+    { lo: "😊 ອາລົມດີ", en: "😊 Good vibes" },
   ] as Text[],
 
   // Buttons. Delete a block to remove it; un-comment (remove //) to add one.
@@ -77,27 +85,54 @@ export const profile = {
       url: "https://m.me/tavanh.phommasaeng",
       icon: "messenger",
     },
+    {
+      label: "Instagram",
+      note: { lo: "@K_Tavanh1107", en: "@K_Tavanh1107" },
+      url: "https://www.instagram.com/K_Tavanh1107",
+      icon: "instagram",
+    },
     // { label: "TikTok", note: { lo: "@username", en: "@username" }, url: "https://www.tiktok.com/@username", icon: "tiktok" },
-    // { label: "Instagram", note: { lo: "@username", en: "@username" }, url: "https://www.instagram.com/username", icon: "instagram" },
     // { label: "WhatsApp", note: { lo: "+856 20 XXX XXXX", en: "+856 20 XXX XXXX" }, url: "https://wa.me/85620XXXXXXX", icon: "whatsapp" },
   ] as SocialLink[],
 
-  // Photo gallery. Copy photos into public/gallery/ and list them here.
+  // Photo gallery. Copy photos into public/Image/ and list them here.
+  //   w, h    = size of the photo in pixels
+  //   caption = small text on the photo (optional)
+  //   focus   = which part to keep in the small tile, e.g. "50% 80%" (optional)
   // If this list is empty, placeholder boxes are shown instead.
   gallery: [
-    // "/gallery/1.jpg",
-    // "/gallery/2.jpg",
-    // "/gallery/3.jpg",
-    // "/gallery/4.jpg",
-    // "/gallery/5.jpg",
-    // "/gallery/6.jpg",
-  ] as string[],
+    {
+      src: "/Image/1.jpg", w: 1770, h: 2048,
+      caption: { lo: "ວັນຮັບປະລິນຍາ 🎓", en: "Graduation day 🎓" },
+    },
+    {
+      src: "/Image/3.jpg", w: 1242, h: 1759,
+      caption: { lo: "ຄຣິສມາສກັບໝູ່ໆ 🎄", en: "Christmas with friends 🎄" },
+    },
+    {
+      src: "/Image/5.jpg", w: 1536, h: 2048,
+      caption: { lo: "ໃບປະກາດ ແລະ ດອກກຸຫຼາບ 🌹", en: "Diploma & a rose 🌹" },
+    },
+    {
+      src: "/Image/4.jpg", w: 2048, h: 1536,
+      caption: { lo: "ຮຽນຈົບພ້ອມກັນ 💙", en: "Graduating together 💙" },
+    },
+    {
+      src: "/Image/6.jpg", w: 1522, h: 2048,
+      caption: { lo: "ໄປວັດ 🙏", en: "At the temple 🙏" },
+    },
+    {
+      src: "/Image/2.jpg", w: 1518, h: 2048,
+      caption: { lo: "ຮຸ່ນປີ 2026 ✨", en: "Class of 2026 ✨" },
+    },
+  ] as Photo[],
 };
 
 // Fixed words used on the page (buttons, headings).
 export const ui = {
   followFacebook: { lo: "ຕິດຕາມທາງ Facebook", en: "Follow on Facebook" },
   messageMe: { lo: "ສົ່ງຂໍ້ຄວາມຫາຂ້ອຍ", en: "Message me" },
+  sendLove: { lo: "ສົ່ງຄວາມຮັກ", en: "Send love" },
   aboutMe: { lo: "ກ່ຽວກັບຂ້ອຍ", en: "About me" },
   findMe: { lo: "ຊ່ອງທາງຕິດຕາມຂ້ອຍ", en: "Find me online" },
   moments: { lo: "ຊ່ວງເວລາດີໆ", en: "Moments" },

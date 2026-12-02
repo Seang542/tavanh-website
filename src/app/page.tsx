@@ -4,6 +4,8 @@ import { ArrowUpRight, Camera, Heart, MapPin } from "lucide-react";
 import { profile, ui } from "@/data/profile";
 import { T } from "@/components/language";
 import { SocialIcon, iconColors } from "@/components/social-icon";
+import { ClickHearts, FloatingHearts, LoveButton, Sparkles } from "@/components/effects";
+import { Gallery } from "@/components/gallery";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
@@ -21,33 +23,94 @@ const initials = profile.name.en
 const facebook = profile.links.find((l) => l.icon === "facebook");
 const messenger = profile.links.find((l) => l.icon === "messenger");
 
+/** Section title with a little heart on each side. */
+function SectionTitle({ text }: { text: { lo: string; en: string } }) {
+  return (
+    <h2 className="mb-4 text-center font-heading text-2xl font-semibold">
+      <span className="inline-flex items-center gap-3">
+        <Heart className="size-4 fill-rose-300 text-rose-300" />
+        <T text={text} />
+        <Heart className="size-4 fill-rose-300 text-rose-300" />
+      </span>
+    </h2>
+  );
+}
+
 export default function Home() {
   return (
-    <main className="min-h-dvh pb-16">
+    <main className="relative isolate min-h-dvh overflow-x-clip pb-16">
+      <FloatingHearts />
+      <ClickHearts />
+
       {/* ---------- Cover ---------- */}
-      <div className="relative h-56 w-full overflow-hidden sm:h-72">
+      <div
+        className={
+          profile.cover
+            ? "relative w-full overflow-hidden"
+            : "relative h-56 w-full overflow-hidden sm:h-72"
+        }
+      >
         {profile.cover ? (
-          <Image src={profile.cover} alt="" fill priority className="object-cover" />
+          <>
+            {/* Blurred copy fills the sides on wide screens */}
+            <Image
+              src={profile.cover}
+              alt=""
+              fill
+              sizes="100vw"
+              className="scale-110 object-cover opacity-60 blur-2xl"
+            />
+            {/* The whole photo, at its real shape (1600 x 1078) */}
+            <div className="relative mx-auto aspect-[1600/1078] w-full max-w-3xl overflow-hidden sm:rounded-b-2xl sm:shadow-lg">
+              <Image
+                src={profile.cover}
+                alt=""
+                fill
+                priority
+                sizes="(min-width: 768px) 768px, 100vw"
+                className="object-cover"
+              />
+            </div>
+          </>
         ) : (
           <div className="absolute inset-0 bg-gradient-to-br from-rose-200 via-orange-100 to-pink-200">
             <div className="absolute -left-10 top-6 size-48 rounded-full bg-white/40 blur-3xl" />
             <div className="absolute right-0 bottom-0 size-64 rounded-full bg-rose-300/40 blur-3xl" />
           </div>
         )}
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-background/80" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-background" />
       </div>
 
       <div className="mx-auto max-w-2xl px-4">
         {/* ---------- Profile header ---------- */}
         <section className="fade-up -mt-20 flex flex-col items-center text-center">
-          <Avatar className="size-36 shadow-xl ring-4 ring-background sm:size-40">
-            {profile.photo && <AvatarImage src={profile.photo} alt={profile.name.en} />}
-            <AvatarFallback className="bg-gradient-to-br from-rose-400 to-pink-500 font-heading text-4xl text-white">
-              {initials}
-            </AvatarFallback>
-          </Avatar>
+          <div className="relative">
+            {/* soft glow + turning gradient ring */}
+            <div
+              aria-hidden
+              className="glow-pulse absolute -inset-4 rounded-full bg-gradient-to-br from-rose-400 via-pink-400 to-orange-300 opacity-60 blur-2xl"
+            />
+            <div aria-hidden className="ring-spin absolute -inset-1.5 rounded-full" />
+            <Sparkles />
+            <Avatar className="relative size-36 overflow-hidden shadow-xl ring-4 ring-background sm:size-40">
+              {profile.photo && (
+                // Zoom in on her: she stands small in the lower middle of the photo.
+                <AvatarImage
+                  src={profile.photo}
+                  alt={profile.name.en}
+                  className="origin-[54%_72%] scale-[2.2]"
+                />
+              )}
+              <AvatarFallback className="bg-gradient-to-br from-rose-400 to-pink-500 font-heading text-4xl text-white">
+                {initials}
+              </AvatarFallback>
+            </Avatar>
+            <span className="absolute right-1 bottom-2 flex size-9 items-center justify-center rounded-full bg-white shadow-md">
+              <Heart className="heartbeat size-5 fill-rose-500 text-rose-500" />
+            </span>
+          </div>
 
-          <h1 className="mt-5 font-heading text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
+          <h1 className="text-shimmer mt-6 pb-1 font-heading text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
             <T text={profile.name} />
           </h1>
           <p className="mt-3 font-heading text-lg italic text-muted-foreground">
@@ -65,7 +128,7 @@ export default function Home() {
                 rel="noopener noreferrer"
                 className={cn(
                   buttonVariants({ size: "lg" }),
-                  "h-11 rounded-full bg-[#1877F2] px-6 text-white hover:bg-[#1877F2]/90"
+                  "h-11 rounded-full bg-[#1877F2] px-6 text-white shadow-lg shadow-blue-300/40 transition hover:scale-105 hover:bg-[#1877F2]/90"
                 )}
               >
                 <SocialIcon name="facebook" className="size-5" />
@@ -79,22 +142,23 @@ export default function Home() {
                 rel="noopener noreferrer"
                 className={cn(
                   buttonVariants({ variant: "outline", size: "lg" }),
-                  "h-11 rounded-full px-6"
+                  "h-11 rounded-full bg-white/80 px-6 backdrop-blur transition hover:scale-105"
                 )}
               >
                 <SocialIcon name="messenger" className="size-5 text-[#0084FF]" />
                 <T text={ui.messageMe} />
               </a>
             )}
+            <LoveButton label={ui.sendLove} />
           </div>
         </section>
 
         {/* ---------- About ---------- */}
         <section className="fade-up mt-12 [animation-delay:120ms]">
-          <Card className="rounded-3xl border-none shadow-sm">
+          <Card className="shine rounded-3xl border border-rose-100 bg-white/75 shadow-lg shadow-rose-100/60 backdrop-blur-md transition duration-300 hover:shadow-xl hover:shadow-rose-200/70">
             <CardContent className="p-6 sm:p-8">
               <h2 className="flex items-center gap-2 font-heading text-2xl font-semibold">
-                <Heart className="size-5 fill-primary text-primary" />
+                <Heart className="heartbeat size-5 fill-primary text-primary" />
                 <T text={ui.aboutMe} />
               </h2>
               <div className="mt-4 space-y-3 leading-relaxed text-muted-foreground">
@@ -107,7 +171,11 @@ export default function Home() {
               {profile.tags.length > 0 && (
                 <div className="mt-5 flex flex-wrap gap-2">
                   {profile.tags.map((t) => (
-                    <Badge key={t.en} variant="secondary" className="rounded-full px-3 py-1 text-sm">
+                    <Badge
+                      key={t.en}
+                      variant="secondary"
+                      className="rounded-full border border-rose-200 bg-gradient-to-r from-rose-50 to-orange-50 px-3 py-1 text-sm transition hover:-translate-y-0.5 hover:shadow-sm"
+                    >
                       <T text={t} />
                     </Badge>
                   ))}
@@ -119,9 +187,7 @@ export default function Home() {
 
         {/* ---------- Links ---------- */}
         <section className="fade-up mt-10 [animation-delay:200ms]">
-          <h2 className="mb-4 text-center font-heading text-2xl font-semibold">
-            <T text={ui.findMe} />
-          </h2>
+          <SectionTitle text={ui.findMe} />
           <div className="grid gap-3">
             {profile.links.map((link) => (
               <a
@@ -129,11 +195,11 @@ export default function Home() {
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center gap-4 rounded-2xl border bg-card p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                className="shine group flex items-center gap-4 rounded-2xl border border-rose-100 bg-white/75 p-4 shadow-sm backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-rose-300 hover:shadow-lg hover:shadow-rose-200/60"
               >
                 <span
                   className={cn(
-                    "flex size-12 shrink-0 items-center justify-center rounded-xl",
+                    "flex size-12 shrink-0 items-center justify-center rounded-xl transition duration-300 group-hover:scale-110 group-hover:rotate-6",
                     iconColors[link.icon]
                   )}
                 >
@@ -155,32 +221,15 @@ export default function Home() {
 
         {/* ---------- Gallery ---------- */}
         <section className="fade-up mt-12 [animation-delay:280ms]">
-          <h2 className="mb-4 text-center font-heading text-2xl font-semibold">
-            <T text={ui.moments} />
-          </h2>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-            {profile.gallery.length > 0
-              ? profile.gallery.map((src, i) => (
-                  <div
-                    key={src}
-                    className={cn(
-                      "relative overflow-hidden rounded-2xl bg-muted",
-                      i % 5 === 0 ? "row-span-2 aspect-[3/4] sm:aspect-auto" : "aspect-square"
-                    )}
-                  >
-                    <Image
-                      src={src}
-                      alt={`Photo ${i + 1}`}
-                      fill
-                      sizes="(max-width: 640px) 50vw, 33vw"
-                      className="object-cover transition duration-500 hover:scale-105"
-                    />
-                  </div>
-                ))
-              : Array.from({ length: 6 }).map((_, i) => (
+          <SectionTitle text={ui.moments} />
+          {profile.gallery.length > 0 ? (
+            <Gallery photos={profile.gallery} />
+          ) : (
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {Array.from({ length: 6 }).map((_, i) => (
                   <div
                     key={i}
-                    className="flex aspect-square flex-col items-center justify-center gap-2 rounded-2xl bg-gradient-to-br from-rose-100 to-orange-50 text-rose-300"
+                    className="shine flex aspect-square flex-col items-center justify-center gap-2 rounded-2xl bg-gradient-to-br from-rose-100 via-pink-50 to-orange-50 text-rose-300 ring-1 ring-rose-100 transition hover:-translate-y-1 hover:shadow-lg hover:shadow-rose-200/60"
                   >
                     <Camera className="size-8" />
                     <span className="text-xs">
@@ -188,7 +237,8 @@ export default function Home() {
                     </span>
                   </div>
                 ))}
-          </div>
+            </div>
+          )}
           {facebook && (
             <p className="mt-4 text-center text-sm text-muted-foreground">
               <T text={ui.seeMore} />{" "}
@@ -207,11 +257,18 @@ export default function Home() {
         {/* ---------- Call to action ---------- */}
         {facebook && (
           <section className="fade-up mt-12 [animation-delay:360ms]">
-            <div className="rounded-3xl bg-gradient-to-br from-primary to-rose-400 p-8 text-center text-primary-foreground shadow-lg">
-              <h2 className="font-heading text-2xl font-semibold sm:text-3xl">
+            <div className="gradient-move relative overflow-hidden rounded-3xl bg-gradient-to-br from-rose-500 via-pink-500 to-orange-400 p-8 text-center text-primary-foreground shadow-xl shadow-rose-300/50">
+              {/* hearts rising inside the box */}
+              <Heart aria-hidden className="float-heart absolute -bottom-6 left-[8%] size-6 fill-white/30 text-transparent [animation-duration:9s]" />
+              <Heart aria-hidden className="float-heart absolute -bottom-6 left-[28%] size-4 fill-white/25 text-transparent [animation-delay:-3s] [animation-duration:11s]" />
+              <Heart aria-hidden className="float-heart absolute -bottom-6 left-[72%] size-5 fill-white/30 text-transparent [animation-delay:-6s] [animation-duration:10s]" />
+              <Heart aria-hidden className="float-heart absolute -bottom-6 left-[90%] size-7 fill-white/20 text-transparent [animation-delay:-1s] [animation-duration:12s]" />
+
+              <Heart aria-hidden className="heartbeat relative mx-auto mb-3 size-10 fill-white text-white drop-shadow" />
+              <h2 className="relative font-heading text-2xl font-semibold sm:text-3xl">
                 <T text={ui.stayConnected} />
               </h2>
-              <p className="mx-auto mt-2 max-w-md opacity-90">
+              <p className="relative mx-auto mt-2 max-w-md opacity-90">
                 <T text={ui.stayConnectedText} />
               </p>
               <a
@@ -220,7 +277,7 @@ export default function Home() {
                 rel="noopener noreferrer"
                 className={cn(
                   buttonVariants({ variant: "secondary", size: "lg" }),
-                  "mt-6 h-11 rounded-full px-6"
+                  "relative mt-6 h-11 rounded-full px-6 shadow-lg transition hover:scale-105"
                 )}
               >
                 <SocialIcon name="facebook" className="size-5 text-[#1877F2]" />
@@ -234,7 +291,7 @@ export default function Home() {
         <Separator className="mt-14" />
         <footer className="mt-6 text-center text-sm text-muted-foreground">
           © {new Date().getFullYear()} <T text={profile.name} /> · <T text={ui.madeWith} />{" "}
-          <Heart className="inline size-3.5 fill-primary text-primary" />
+          <Heart className="heartbeat inline size-3.5 fill-primary text-primary" />
         </footer>
       </div>
     </main>
